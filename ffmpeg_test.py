@@ -6,7 +6,7 @@ WIDTH = 640
 HEIGHT = 360
 
 command = [
-    r"C:\Users\shanm\Downloads\ffmpeg-9.0.1-essentials_build\ffmpeg-9.0.1-essentials_build\bin\ffmpeg.exe",
+    r"D:\ffmpeg-9.0.1-essentials_build\ffmpeg-9.0.1-essentials_build\bin\ffmpeg.exe",
     "-i", "test_video.mp4",
     "-vf", f"scale={WIDTH}:{HEIGHT}",
     "-f", "rawvideo",

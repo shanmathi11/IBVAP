@@ -14,7 +14,7 @@ HEIGHT = 360
 
 enhanced_frame_count = 0
 
-FFMPEG = r"C:\Users\shanm\Downloads\ffmpeg-9.0.1-essentials_build\ffmpeg-9.0.1-essentials_build\bin\ffmpeg.exe"
+FFMPEG = r"D:\ffmpeg-9.0.1-essentials_build\ffmpeg-9.0.1-essentials_build\bin\ffmpeg.exe"
 
 model = YOLO("yolo26n.pt")
 
