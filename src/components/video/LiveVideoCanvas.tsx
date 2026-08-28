@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Maximize2, Settings, Eye, Activity } from 'lucide-react';
+import { Maximize2 } from 'lucide-react';
 
 interface LiveVideoCanvasProps {
   cameraId?: string;
@@ -9,6 +9,7 @@ interface LiveVideoCanvasProps {
   showOverlayControls?: boolean;
   aspectClass?: string;
   isHighAlert?: boolean;
+  hideTelemetry?: boolean;
   onMaximize?: () => void;
 }
 
@@ -19,6 +20,7 @@ export const LiveVideoCanvas: React.FC<LiveVideoCanvasProps> = ({
   showOverlayControls = false,
   aspectClass = 'aspect-video',
   isHighAlert = true,
+  hideTelemetry = false,
   onMaximize
 }) => {
   const { aiOverlays } = useApp();
@@ -43,7 +45,7 @@ export const LiveVideoCanvas: React.FC<LiveVideoCanvasProps> = ({
 
   return (
     <div className={`relative w-full ${aspectClass} bg-[#0F172A] rounded-lg overflow-hidden border border-[#D9E0E7] shadow-inner select-none font-sans`}>
-      {/* CCTV Background Imagery (Realistic simulated surveillance environment) */}
+      {/* CCTV Background Imagery (Simulated surveillance environment) */}
       <svg className="w-full h-full absolute inset-0" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -169,13 +171,19 @@ export const LiveVideoCanvas: React.FC<LiveVideoCanvasProps> = ({
         </div>
       </div>
 
-      {/* Bottom Telemetry Overlay */}
+      {/* Bottom Telemetry/Timestamp Overlay */}
       <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
-        <div className="bg-[#172033]/80 backdrop-blur-xs px-2 py-0.5 rounded text-[10px] font-mono text-slate-300 border border-white/10 flex items-center gap-3">
-          <span>Tracks: <strong className="text-white">2</strong></span>
-          <span>FPS: <strong className="text-white">{fps}</strong></span>
-          <span>Quality: <strong className="text-emerald-400">92%</strong></span>
-        </div>
+        {!hideTelemetry ? (
+          <div className="bg-[#172033]/80 backdrop-blur-xs px-2 py-0.5 rounded text-[10px] font-mono text-slate-300 border border-white/10 flex items-center gap-3">
+            <span>Tracks: <strong className="text-white">2</strong></span>
+            <span>FPS: <strong className="text-white">{fps}</strong></span>
+            <span>Quality: <strong className="text-emerald-400">92%</strong></span>
+          </div>
+        ) : (
+          <div className="bg-[#172033]/80 backdrop-blur-xs px-2 py-0.5 rounded text-[10px] font-mono text-slate-300 border border-white/10 flex items-center gap-3">
+            <span>Active Tracks: <strong className="text-white">2</strong></span>
+          </div>
+        )}
         <div className="text-[10px] text-slate-400 font-mono bg-black/60 px-2 py-0.5 rounded">
           {new Date().toLocaleTimeString()}
         </div>
