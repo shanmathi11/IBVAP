@@ -145,6 +145,12 @@ def run_face_watchlist(detection_event: dict, frame: np.ndarray) -> dict:
             _print_audit_log(result)
             return result
 
+        # Minimum size check — MTCNN fails on very small crops
+        if person_crop.shape[0] < 20 or person_crop.shape[1] < 20:
+            result["face_status"] = "NO_FACE"
+            result["face_detected"] = False
+            return result
+
         # Convert crop to RGB PIL Image for MTCNN
         rgb_crop = cv2.cvtColor(person_crop, cv2.COLOR_BGR2RGB)
         pil_crop = Image.fromarray(rgb_crop)
